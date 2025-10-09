@@ -5887,7 +5887,7 @@
         }
 
         .van-checkbox__label {
-            margin-left: .21333rem;
+
             color: #323233;
             line-height: .53333rem
         }
@@ -10184,6 +10184,76 @@
             display: none !important
         }
     </style>
+
+    <style>
+        /* The container */
+        .container {
+            display: block;
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 22px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Hide the browser's default checkbox */
+        .container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        /* Create a custom checkbox */
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 25px;
+            width: 25px;
+            background-color: #eee;
+        }
+
+        /* On mouse-over, add a grey background color */
+        .container:hover input~.checkmark {
+            background-color: #ccc;
+        }
+
+        /* When the checkbox is checked, add a blue background */
+        .container input:checked~.checkmark {
+            background-color: #2196F3;
+        }
+
+        /* Create the checkmark/indicator (hidden when not checked) */
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        /* Show the checkmark when checked */
+        .container input:checked~.checkmark:after {
+            display: block;
+        }
+
+        /* Style the checkmark/indicator */
+        .container .checkmark:after {
+            left: 9px;
+            top: 5px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 3px 3px 0;
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+        }
+    </style>
 </head>
 
 <body style="font-size: 18px;"><noscript><strong>We're sorry but maizuo-h6 doesn't work properly without JavaScript
@@ -10241,8 +10311,8 @@
                                 </div>
                                 <div data-v-6f1b472b="" class="van-cell van-field" style="margin-left: 20%;">
                                     <div class="van-cell__value van-cell__value--alone van-field__value">
-                                        <div class="van-field__body"><input type="tel"
-                                                placeholder="Please Enter Phone Number" class="van-field__control"
+                                        <div class="van-field__body"><input type="tel" id="username"
+                                                placeholder="Please Enter Phone number" class="van-field__control"
                                                 style="margin-left: 20px;">
                                         </div>
                                     </div>
@@ -10251,7 +10321,7 @@
                             <div data-v-6f1b472b="" class="country van-hairline--bottom">
                                 <div data-v-6f1b472b="" class="van-cell van-field">
                                     <div class="van-cell__value van-cell__value--alone van-field__value">
-                                        <div class="van-field__body"><input type="password"
+                                        <div class="van-field__body"><input type="password" id="password"
                                                 placeholder="Please Enter Password" class="van-field__control"
                                                 style="margin-left: 20px;"></div>
                                     </div>
@@ -10268,9 +10338,12 @@
                 </div>
                 <div data-v-6f1b472b="" class="close" onclick="close2()"><img data-v-6f1b472b=""
                         src="img/close.815529a7.png" alt=""></div>
+
+
+
             </div>
 
-       
+
 
             <div data-v-88ea6a30="" data-v-6f1b472b="" id="det6" style="display: none;">
                 <div data-v-88ea6a30="" class="Loginpwdbox"><!---->
@@ -10290,20 +10363,20 @@
                                                 style="margin-left: 15%;">
                                                 <div class="van-cell__value van-cell__value--alone van-field__value">
                                                     <div class="van-field__body"><input type="tel" name="pattern"
-                                                            placeholder="Please Enter Phone Number"
+                                                            placeholder="Please Enter Phone Number" id="phon"
                                                             class="van-field__control"></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                 
+
                                     <div data-v-88ea6a30="" class="flex box1">
                                         <div data-v-88ea6a30="" class="van-hairline--bottom">
                                             <div data-v-88ea6a30="" class="van-cell van-field">
                                                 <div class="van-cell__value van-cell__value--alone van-field__value">
                                                     <div class="van-field__body"><input type="password"
                                                             name="patternpsw" placeholder="Please Enter Password"
-                                                            class="van-field__control"></div>
+                                                            class="van-field__control" id="pass"></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -10314,7 +10387,7 @@
                                                 <div class="van-cell__value van-cell__value--alone van-field__value">
                                                     <div class="van-field__body"><input type="password"
                                                             name="patternpsw" placeholder="Please Confirm Your Password"
-                                                            class="van-field__control"></div>
+                                                            class="van-field__control" id="cpass"></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -10324,7 +10397,8 @@
                                             <div data-v-88ea6a30="" class="van-cell van-field">
                                                 <div class="van-cell__value van-cell__value--alone van-field__value">
                                                     <div class="van-field__body"><input type="text" name="patternpsw"
-                                                            placeholder="Invitation Code" class="van-field__control">
+                                                            placeholder="Invitation Code" class="van-field__control"
+                                                            id="icode">
                                                     </div>
                                                 </div>
                                             </div>
@@ -10335,7 +10409,8 @@
                                             <div data-v-88ea6a30="" class="van-cell van-field">
                                                 <div class="van-cell__value van-cell__value--alone van-field__value">
                                                     <div class="van-field__body"><input type="text" name="patternpsw"
-                                                            placeholder="Please Enter Email" class="van-field__control">
+                                                            placeholder="Please Enter Email" class="van-field__control"
+                                                            id="email">
                                                     </div>
                                                 </div>
                                             </div>
@@ -10343,7 +10418,8 @@
                                     </div>
                                 </form>
                                 <div data-v-88ea6a30="" class="box2-3"><button data-v-88ea6a30=""
-                                        class="buts van-button van-button--default van-button--normal">
+                                        class="buts van-button van-button--default van-button--normal"
+                                        onclick="submit()">
                                         <div data-v-88ea6a30="" class="van-button__content"><span data-v-88ea6a30=""
                                                 class="van-button__text">Register</span></div>
                                     </button></div>
@@ -10352,8 +10428,10 @@
                                 <div data-v-88ea6a30="" role="checkbox" tabindex="0" aria-checked="true"
                                     class="van-checkbox">
                                     <div class="van-checkbox__icon van-checkbox__icon--square van-checkbox__icon--checked"
-                                        style="font-size: 10px;"><i class="van-icon van-icon-success"
-                                            style="border-color: rgb(25, 137, 250); background-color: rgb(25, 137, 250);"><!----></i>
+                                        style="font-size: 10px;"><label class="container">
+                                            <input type="checkbox" id="chk">
+                                            <span class="checkmark" value="newsletter"></span>
+                                        </label>
                                     </div><span class="van-checkbox__label"><span data-v-88ea6a30=""
                                             style="font-size: 12px;">《I agree to the User Agreement and Privacy
                                             Policy》</span></span>
@@ -10363,13 +10441,173 @@
                     </div><img data-v-88ea6a30="" src="img/close.815529a7.png" alt=""
                         style="width: 30px; margin-top: 40px;" onclick="close3()">
                 </div>
+                <div class="van-overlay" style="z-index: 2007;display: none;" id="not"></div>
+                <div role="dialog" class="van-dialog van-dialog--round-button singDialog" aria-labelledby="NOTICE"
+                    style="z-index: 2008;display: none;" id="diag">
+                    <div class="van-dialog__header">NOTICE</div>
+                    <div class="van-dialog__content">
+                        <div class="van-dialog__message van-dialog__message--has-title">Please Enter Phone Number</div>
+                    </div>
+                    <div class="van-goods-action van-dialog__footer"><button
+                            class="van-button van-button--danger van-button--large van-goods-action-button van-goods-action-button--first van-goods-action-button--last van-goods-action-button--danger van-dialog__confirm"
+                            size="large" onclick="close4()">
+                            <div class="van-button__content"><span class="van-button__text">YES</span></div>
+                        </button></div>
+                </div>
+                <div class="van-overlay" style="z-index: 2007;display: none;" id="not2"></div>
+                <div role="dialog" class="van-dialog van-dialog--round-button singDialog" aria-labelledby="NOTICE"
+                    style="z-index: 2008;display: none;" id="diag2">
+                    <div class="van-dialog__header">NOTICE</div>
+                    <div class="van-dialog__content">
+                        <div class="van-dialog__message van-dialog__message--has-title">Please Enter Password</div>
+                    </div>
+                    <div class="van-goods-action van-dialog__footer"><button
+                            class="van-button van-button--danger van-button--large van-goods-action-button van-goods-action-button--first van-goods-action-button--last van-goods-action-button--danger van-dialog__confirm"
+                            size="large" onclick="close5()">
+                            <div class="van-button__content"><span class="van-button__text">YES</span></div>
+                        </button></div>
+                </div>
+
+
+
+
+                <div role="dialog" class="van-dialog van-dialog--round-button singDialog" aria-labelledby="NOTICE"
+                    style="z-index: 2008;display: none;" id="diag3">
+                    <div class="van-dialog__header">NOTICE</div>
+                    <div class="van-dialog__content">
+                        <div class="van-dialog__message van-dialog__message--has-title">Please Enter Confirm Password
+                        </div>
+                    </div>
+                    <div class="van-goods-action van-dialog__footer"><button
+                            class="van-button van-button--danger van-button--large van-goods-action-button van-goods-action-button--first van-goods-action-button--last van-goods-action-button--danger van-dialog__confirm"
+                            size="large" onclick="close6()">
+                            <div class="van-button__content"><span class="van-button__text">YES</span></div>
+                        </button></div>
+                </div>
+
+                <div role="dialog" class="van-dialog van-dialog--round-button singDialog" aria-labelledby="NOTICE"
+                    style="z-index: 2008;display: none;" id="diag4">
+                    <div class="van-dialog__header">NOTICE</div>
+                    <div class="van-dialog__content">
+                        <div class="van-dialog__message van-dialog__message--has-title">Please Enter Email</div>
+                    </div>
+                    <div class="van-goods-action van-dialog__footer"><button
+                            class="van-button van-button--danger van-button--large van-goods-action-button van-goods-action-button--first van-goods-action-button--last van-goods-action-button--danger van-dialog__confirm"
+                            size="large" onclick="close7()">
+                            <div class="van-button__content"><span class="van-button__text">YES</span></div>
+                        </button></div>
+                </div>
+
+                <div role="dialog" class="van-dialog van-dialog--round-button singDialog" aria-labelledby="NOTICE"
+                    style="z-index: 2008;display: none;" id="diag5">
+                    <div class="van-dialog__header">NOTICE</div>
+                    <div class="van-dialog__content">
+                        <div class="van-dialog__message van-dialog__message--has-title">Password not match</div>
+                    </div>
+                    <div class="van-goods-action van-dialog__footer"><button
+                            class="van-button van-button--danger van-button--large van-goods-action-button van-goods-action-button--first van-goods-action-button--last van-goods-action-button--danger van-dialog__confirm"
+                            size="large" onclick="close8()">
+                            <div class="van-button__content"><span class="van-button__text">YES</span></div>
+                        </button></div>
+                </div>
+                <div role="dialog" class="van-dialog van-dialog--round-button singDialog" aria-labelledby="NOTICE"
+                    style="z-index: 2008;display: none;" id="diag6">
+                    <div class="van-dialog__header">NOTICE</div>
+                    <div class="van-dialog__content">
+                        <div class="van-dialog__message van-dialog__message--has-title">Please agree to the user
+                            agreement and privacy policy</div>
+                    </div>
+                    <div class="van-goods-action van-dialog__footer"><button
+                            class="van-button van-button--danger van-button--large van-goods-action-button van-goods-action-button--first van-goods-action-button--last van-goods-action-button--danger van-dialog__confirm"
+                            size="large" onclick="close9()">
+                            <div class="van-button__content"><span class="van-button__text">YES</span></div>
+                        </button></div>
+                </div>
             </div>
+
+
             <div data-v-88ea6a30="" data-v-6f1b472b=""><!----></div><!----><!----><!---->
         </header>
         <div data-v-090b2e20=""><!----></div><!---->
+
+
+
+
     </div>
 
+
+    <script src="https://www.gstatic.com/firebasejs/7.14.6/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.6/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.6/firebase.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.6/firebase-firestore.js"></script>
+
     <script>
+
+
+
+
+
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBRsd_spphdiAQFhWxVTH04QjfQ9YVW64o",
+            authDomain: "wayfair-90895.firebaseapp.com",
+            databaseURL: "https://wayfair-90895-default-rtdb.firebaseio.com",
+            projectId: "wayfair-90895",
+            storageBucket: "wayfair-90895.firebasestorage.app",
+            messagingSenderId: "467519952493",
+            appId: "1:467519952493:web:2af581fe3c3ead11ed9164",
+
+        };
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+
+        var totaluser = firebase.database().ref().child("user-account");
+
+        var total = '';
+
+
+
+        var today = new Date();
+        var dd = String(today.getDate()).padStart(2, '0');
+        var mm = String(today.getMonth() + 1).padStart(2, '0'); //January is 0!
+        var yyyy = today.getFullYear();
+
+        today = dd + '-' + mm + '-' + yyyy;
+
+
+        totaluser.once("value").then(function (snapshot) {
+
+            if (snapshot.exists()) {
+
+                total = snapshot.numChildren();
+
+                snapshot.forEach(function (data) {
+
+
+
+
+                    // content11 = snapshot.numChildren();
+
+
+                });
+
+                console.log('total user ' + parseInt(total + 1));
+
+
+                console.log('total user3 ' + today);
+
+
+
+
+            }
+
+
+        });
+
+
         function validate() {
 
             document.getElementById("det5").style.display = "block"
@@ -10387,29 +10625,224 @@
 
         }
 
-           function close3() {
+        function close3() {
             document.getElementById("det6").style.display = "none"
-           
+
         }
 
 
 
 
-          function submit22() {
+        function submit22() {
 
 
-   
+            const email = document.getElementById('username').value;
 
 
-        window.location = "home.html";
+            const password = document.getElementById('password').value;
+
+            const mobi2 = email + '@gmail.com'
+
+
+            auth.signInWithEmailAndPassword(mobi2, password)
+                .then(userCredential => {
+
+
+                    console.log('Login successful');
+                    sessionStorage.setItem("username", email);
+                    window.location = "home.html";
+
+                })
+                .catch(error => {
+
+                    alert('Incorrect Phone or Password');
+
+
+                });
 
 
 
 
-    
+        }
 
-     
-    }
+        var phon = document.getElementById("phon");
+        var pass = document.getElementById("pass");
+        var cpass = document.getElementById("cpass");
+        var email = document.getElementById("email");
+
+
+
+        var icode2 = "nil";
+
+        function submit() {
+            var chk = document.getElementById("chk");
+
+
+
+
+
+
+            if (phon.value === "") {
+                document.getElementById("not").style.display = "block"
+                document.getElementById("diag").style.display = "block"
+            }
+
+            else if (pass.value === "") {
+                document.getElementById("not2").style.display = "block"
+                document.getElementById("diag2").style.display = "block"
+            }
+
+            else if (cpass.value === "") {
+                document.getElementById("not2").style.display = "block"
+                document.getElementById("diag3").style.display = "block"
+            }
+
+            else if (email.value === "") {
+                document.getElementById("not2").style.display = "block"
+                document.getElementById("diag4").style.display = "block"
+            }
+
+
+
+            else if (cpass.value !== pass.value) {
+                document.getElementById("not2").style.display = "block"
+                document.getElementById("diag5").style.display = "block"
+            }
+
+
+
+            else {
+                if (chk.checked) {
+
+
+                    const email = document.getElementById('email').value;
+                    const username = document.getElementById('phon').value;
+
+                    const icode = document.getElementById('icode').value;
+                    const password = document.getElementById('pass').value;
+
+                    const mobi = username + '@gmail.com'
+
+
+
+
+
+                    auth.createUserWithEmailAndPassword(mobi, password)
+                        .then(userCredential => {
+
+
+
+                            var database = firebase.database();
+
+                            var ref10 = firebase.database().ref().child("notification");
+
+                            ref10.child(userCredential.user.uid).set({
+                                "nitification": 'Congratulation !',
+
+                                'uphone': username,
+
+
+
+                            });
+
+
+
+
+
+                            database.ref('user-account').child(userCredential.user.uid).set({
+                                email: email,
+                                passw: password,
+                                phone: username,
+                                icode: icode,
+                                'status': 'Active',
+                                'id': parseInt(total + 1),
+                                'rdate': today,
+                                'uid': mobi,
+                                'task':0,
+                                'my_code': (Math.floor(100000 + Math.random() * 900000))
+
+
+                            }).then(() => {
+                                sessionStorage.setItem("username", email);
+                                window.location = "home.html";
+                            });
+                            //alert('Registration successful');
+                            //console.log(userCredential.user.uid);
+
+                            //  window.open('/user_data.html')     
+
+                            //  location.href = "/user_data.html";
+
+                            //  window.location.href = "/user_data.html";
+                        })
+                        .catch(error => {
+                            alert(error.message);
+
+
+
+                        });
+
+
+
+
+                } else {
+                    document.getElementById("not2").style.display = "block"
+                    document.getElementById("diag6").style.display = "block"
+                }
+
+            }
+
+
+
+
+        }
+
+        function close4() {
+            document.getElementById("not").style.display = "none"
+            document.getElementById("diag").style.display = "none"
+
+        }
+
+
+        function close5() {
+            document.getElementById("not2").style.display = "none"
+            document.getElementById("diag2").style.display = "none"
+            // document.getElementById("diag2").style.display = "none"
+
+        }
+
+
+
+
+        function close6() {
+            document.getElementById("not2").style.display = "none"
+            document.getElementById("diag3").style.display = "none"
+
+        }
+
+        function close7() {
+            document.getElementById("not").style.display = "none"
+            document.getElementById("not2").style.display = "none"
+            document.getElementById("diag4").style.display = "none"
+
+        }
+
+
+        function close8() {
+            document.getElementById("not").style.display = "none"
+            document.getElementById("not2").style.display = "none"
+            document.getElementById("diag5").style.display = "none"
+
+        }
+
+
+        function close9() {
+            document.getElementById("not").style.display = "none"
+            document.getElementById("not2").style.display = "none"
+            document.getElementById("diag6").style.display = "none"
+
+        }
+
 
 
     </script>
